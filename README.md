@@ -1,0 +1,197 @@
+# Cybersecurity Home Lab: Network Segmentation, Routing & Firewall Testing
+
+A hands-on virtual cybersecurity lab built with VirtualBox, pfSense, Kali Linux, and Ubuntu.
+
+The lab demonstrates how traffic moves between an external network and an internal network through a pfSense firewall, how routing problems are diagnosed and corrected, how firewall policies affect connectivity, and how TCP SYN traffic can be observed at the packet level.
+
+> **Scope:** All testing was performed against systems controlled by the lab owner in a personal virtualized environment.
+
+---
+
+## Lab Architecture
+
+![Network topology](architecture/network-topology-generated.png)
+
+The lab contains two logical networks:
+
+| Network | Purpose |
+|---|---|
+| `192.168.1.0/24` | External/home network |
+| `192.168.10.0/24` | Internal network behind pfSense |
+
+Traffic from Kali to Ubuntu is intended to traverse pfSense.
+
+```text
+Kali Linux
+192.168.1.14
+     |
+     | 192.168.1.0/24
+     |
+pfSense WAN
+192.168.1.17
+     |
+pfSense
+Routing + Firewall
+     |
+pfSense LAN
+192.168.10.1
+     |
+     | 192.168.10.0/24
+     |
+Ubuntu
+192.168.10.101
+```
+
+---
+
+## Addressing Plan
+
+| Device | Interface | IP Address | Network | Role |
+|---|---|---|---|---|
+| Home Router | LAN | `192.168.1.1` | `192.168.1.0/24` | Upstream gateway |
+| Kali Linux | `eth0` | `192.168.1.14` | `192.168.1.0/24` | External testing host |
+| pfSense | WAN / `em0` | `192.168.1.17` | `192.168.1.0/24` | External firewall interface |
+| pfSense | LAN / `em1` | `192.168.10.1` | `192.168.10.0/24` | Internal gateway |
+| Ubuntu | `enp0s3` | `192.168.10.101` | `192.168.10.0/24` | Internal host |
+
+The internal network uses pfSense as its gateway.
+
+---
+
+# Experiments
+
+## 1. Connectivity and Routing
+
+The initial objective was to validate communication between the external host, pfSense, and the internal Ubuntu host.
+
+The key troubleshooting issue was that Kali initially used the home router as its default gateway for traffic destined for the Ubuntu subnet.
+
+The relevant route was then added:
+
+```bash
+sudo ip route add 192.168.10.0/24 via 192.168.1.17
+```
+
+This directed traffic for the internal subnet toward the pfSense WAN interface.
+
+See:
+
+- [`02-static-routing`](experiments/02-static-routing/README.md)
+
+---
+
+## 2. Static Routing Troubleshooting
+
+The routing experiment documented:
+
+1. The initial routing table.
+2. The failed path observed using `traceroute`.
+3. The static route added on Kali.
+4. The updated routing table.
+5. The subsequent routing test.
+
+This experiment demonstrated that a firewall rule cannot process traffic that never reaches the firewall in the first place.
+
+See:
+
+- [`02-static-routing`](experiments/02-static-routing/README.md)
+
+---
+
+## 3. Firewall Policy Enforcement
+
+Firewall policies were tested by comparing allowed and blocked traffic between Kali and Ubuntu.
+
+The experiment included:
+
+- A pass rule.
+- A block rule.
+- Successful connectivity when traffic was permitted.
+- Failed connectivity when traffic was blocked.
+
+See:
+
+- [`03-firewall-policy-enforcement`](experiments/03-firewall-policy-enforcement/README.md)
+
+---
+
+## 4. TCP SYN Traffic Analysis
+
+TCP SYN traffic was generated toward the Ubuntu host using:
+
+```bash
+sudo hping3 --flood -S -p 80 192.168.10.101
+```
+
+The traffic was observed using Wireshark.
+
+The experiment documented:
+
+- The packet-generation command.
+- SYN traffic visible in the capture.
+- The observed impact on the Ubuntu virtual machine.
+
+See:
+
+- [`04-tcp-syn-traffic-analysis`](experiments/04-tcp-syn-traffic-analysis/README.md)
+
+> The unrestricted flood command caused the Ubuntu VM to become unresponsive in this resource-constrained lab. This is documented as an observed lab outcome, not as a general benchmark of denial-of-service resistance.
+
+---
+
+# Tools Used
+
+- VirtualBox
+- pfSense
+- Kali Linux
+- Ubuntu
+- Wireshark
+- hping3
+- ping
+- traceroute
+- `ip route`
+
+---
+
+# Key Concepts Practiced
+
+- Network segmentation
+- Routing tables
+- Static routes
+- Default gateways
+- Firewall policy enforcement
+- Stateful firewall behavior
+- ICMP connectivity testing
+- TCP SYN traffic
+- Packet capture and analysis
+- Network troubleshooting
+
+---
+
+# Future Improvements
+
+- Add Suricata or Snort for IDS/IPS detection.
+- Generate alerts from SYN traffic.
+- Compare firewall-only controls with IDS/IPS detection.
+- Add a Windows Server Active Directory environment.
+- Add a Windows client machine.
+- Centralize logs using a SIEM platform.
+- Create repeatable attack-and-detection scenarios.
+- Document incident-response workflows.
+
+---
+
+# Repository Structure
+
+```text
+cybersecurity-home-lab/
+├── README.md
+├── architecture/
+├── configuration/
+├── experiments/
+│   ├── 01-connectivity-and-routing/
+│   ├── 02-static-routing/
+│   ├── 03-firewall-policy-enforcement/
+│   └── 04-tcp-syn-traffic-analysis/
+└── network/
+```
