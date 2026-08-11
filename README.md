@@ -1,8 +1,8 @@
-# Cybersecurity Home Lab: Network Segmentation, Routing & Firewall Testing
+# Cybersecurity Home Lab: Network Segmentation, Routing, Firewall Testing & IDS Detection
 
 A hands-on virtual cybersecurity lab built with VirtualBox, pfSense, Kali Linux, and Ubuntu.
 
-The lab demonstrates how traffic moves between an external network and an internal network through a pfSense firewall, how routing problems are diagnosed and corrected, how firewall policies affect connectivity, and how TCP SYN traffic can be observed at the packet level.
+The lab demonstrates how traffic moves between an external network and an internal network through a pfSense firewall, how routing problems are diagnosed and corrected, how firewall policies affect connectivity, how TCP SYN traffic can be observed at the packet level, and how network reconnaissance can be detected using Suricata.
 
 > **Scope:** All testing was performed against systems controlled by the lab owner in a personal virtualized environment.
 
@@ -139,6 +139,25 @@ See:
 
 ---
 
+## 5. Nmap Reconnaissance Detection with Suricata
+
+Nmap was used from the Kali Linux testing host to perform TCP SYN-based service reconnaissance against the Ubuntu host.
+
+Suricata was configured as a network IDS on Ubuntu and monitored the traffic entering the host. The experiment demonstrated the relationship between reconnaissance activity, packet-level traffic, and IDS detection.
+
+The experiment documented:
+
+- Nmap SYN scanning against the Ubuntu host.
+- TCP SYN packets observed on the Ubuntu interface.
+- Suricata detection of reconnaissance-related traffic.
+- Suricata alerts recorded in `eve.json`.
+
+See:
+
+- [`05-nmap-suricata-detection`](experiments/05-nmap-suricata-detection/README.md)
+
+---
+
 # Tools Used
 
 - VirtualBox
@@ -147,6 +166,8 @@ See:
 - Ubuntu
 - Wireshark
 - hping3
+- Nmap
+- Suricata
 - ping
 - traceroute
 - `ip route`
@@ -164,15 +185,19 @@ See:
 - ICMP connectivity testing
 - TCP SYN traffic
 - Packet capture and analysis
+- Network reconnaissance
+- Port scanning
+- IDS monitoring
+- Signature-based detection
+- Security event logging
 - Network troubleshooting
 
 ---
 
 # Future Improvements
 
-- Add Suricata or Snort for IDS/IPS detection.
-- Generate alerts from SYN traffic.
 - Compare firewall-only controls with IDS/IPS detection.
+- Investigate additional Suricata signatures and detection scenarios.
 - Add a Windows Server Active Directory environment.
 - Add a Windows client machine.
 - Centralize logs using a SIEM platform.
@@ -192,6 +217,7 @@ cybersecurity-home-lab/
 │   ├── 01-connectivity-and-routing/
 │   ├── 02-static-routing/
 │   ├── 03-firewall-policy-enforcement/
-│   └── 04-tcp-syn-traffic-analysis/
+│   ├── 04-tcp-syn-traffic-analysis/
+│   └── 05-nmap-suricata-detection/
 └── network/
 ```
