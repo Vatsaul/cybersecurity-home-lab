@@ -158,6 +158,27 @@ See:
 
 ---
 
+## 6. Suricata IDS/IPS and NFQUEUE Inline Inspection
+
+Suricata was extended from the reconnaissance-detection work in Experiment 05 into a dedicated IDS/inline-inspection experiment.
+
+The experiment demonstrated:
+
+- Custom Suricata HTTP signature creation and validation.
+- HTTP traffic observation with Wireshark.
+- Successful local-rule IDS detection recorded in `eve.json`.
+- Suricata operation using AF_PACKET.
+- NFQUEUE support verification.
+- iptables forwarding of TCP/8080 traffic to NFQUEUE 0.
+- Suricata processing of queued packets and returning ACCEPT verdicts.
+
+The HTTP custom-rule match was successfully demonstrated in AF_PACKET IDS mode. During the NFQUEUE test, packets were successfully intercepted and accepted, but the HTTP-specific custom rule did not reproduce an alert; therefore no HTTP blocking claim is made.
+
+See:
+
+- [`06-suricata-ids-ips-nfqueue`](experiments/06-suricata-ids-ips-nfqueue/README.md)
+
+
 # Tools Used
 
 - VirtualBox
