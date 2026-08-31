@@ -76,7 +76,7 @@ This directed traffic for the internal subnet toward the pfSense WAN interface.
 
 See:
 
-- [`02-static-routing`](experiments/02-static-routing/README.md)
+- [`01-connectivity-and-routing`](experiments/01-connectivity-and-routing/README.md)
 
 ---
 
