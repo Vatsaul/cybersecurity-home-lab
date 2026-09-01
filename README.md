@@ -217,7 +217,6 @@ See:
 
 # Future Improvements
 
-- Compare firewall-only controls with IDS/IPS detection.
 - Investigate additional Suricata signatures and detection scenarios.
 - Add a Windows Server Active Directory environment.
 - Add a Windows client machine.
@@ -240,5 +239,6 @@ cybersecurity-home-lab/
 │   ├── 03-firewall-policy-enforcement/
 │   ├── 04-tcp-syn-traffic-analysis/
 │   └── 05-nmap-suricata-detection/
+│   └── 06-suricata-ids-ips-nfqueue/
 └── network/
 ```
