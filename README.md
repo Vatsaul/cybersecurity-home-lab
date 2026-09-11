@@ -191,7 +191,7 @@ See:
 - Suricata
 - ping
 - traceroute
-- `ip route`
+- ip route
 
 ---
 
