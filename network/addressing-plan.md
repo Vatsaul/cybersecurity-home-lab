@@ -1,19 +1,16 @@
-# IP Addressing Plan
+# Lab Addressing Plan
 
-| Device | Interface | IP Address | Network | Purpose |
-|---|---|---|---|---|
-| Home Router | LAN | `192.168.1.1` | `192.168.1.0/24` | Upstream gateway |
-| Kali Linux | `eth0` | `192.168.1.14` | `192.168.1.0/24` | External testing host |
-| pfSense | WAN / `em0` | `192.168.1.17` | `192.168.1.0/24` | External interface |
-| pfSense | LAN / `em1` | `192.168.10.1` | `192.168.10.0/24` | Internal gateway |
-| Ubuntu | `enp0s3` | `192.168.10.101` | `192.168.10.0/24` | Internal host |
+| Device | Address | Network | Role |
+|---|---|---|---|
+| Home router | `192.168.1.1` | `192.168.1.0/24` | Upstream gateway |
+| Kali Linux | `192.168.1.14` | `192.168.1.0/24` | Controlled external testing host |
+| pfSense WAN | `192.168.1.17` | `192.168.1.0/24` | WAN interface |
+| pfSense LAN | `192.168.10.1` | `192.168.10.0/24` | Internal gateway |
+| DC1 | `192.168.10.10` | `192.168.10.0/24` | AD DS, DNS, DHCP; `vatsaul.com` |
+| Ubuntu | `192.168.10.101` | `192.168.10.0/24` | Suricata, Apache/DVWA, SafeLine |
+| Wazuh Server | `192.168.10.50` | `192.168.10.0/24` | Wazuh internal/agent interface |
+| Wazuh Server | `192.168.56.10` | `192.168.56.0/24` | Host-only dashboard/SSH interface |
+| Windows 10 | `192.168.10.103` | `192.168.10.0/24` | DHCP client, domain joined |
+| Windows host adapter | `192.168.56.1` | `192.168.56.0/24` | Host-only management endpoint |
 
-## Static Route
-
-The route added on Kali was:
-
-```bash
-sudo ip route add 192.168.10.0/24 via 192.168.1.17
-```
-
-This tells Kali to forward traffic destined for the internal subnet through the pfSense WAN address.
+Kali's static route: `192.168.10.0/24` via `192.168.1.17`. Internal DHCP range: `192.168.10.100–192.168.10.200`; DNS server: DC1 (`192.168.10.10`). The Wazuh host-only network is used for management access, not as the lab's attack-traffic path.
