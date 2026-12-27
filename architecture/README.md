@@ -37,6 +37,7 @@ The LAN interface retained its default allow rules for LAN-originated IPv4 and I
 ## Evidence
 
 - `network-topology-current.png` — current experiment-scope topology diagram, including Wazuh and the host-only management path.
+- `network-topology-generated.png` — earlier topology image retained as historical project material.
 - `virtualbox-pfsense-wan-adapter.png` — pfSense external adapter configuration.
 - `virtualbox-pfsense-lan-adapter.png` — pfSense internal adapter configuration.
 - pfSense interface and DHCP screenshots are stored under `configuration/pfsense/`.
